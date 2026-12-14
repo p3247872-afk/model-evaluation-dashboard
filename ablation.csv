@@ -1,0 +1,5 @@
+Model,Class weights,Precision,Recall,F1,F2,ROC-AUC,PR-AUC
+Logistic Regression,False,1.0,0.895,0.944,0.914,0.994,0.979
+Random Forest,False,1.0,0.842,0.914,0.87,0.998,0.988
+Logistic Regression,True,0.783,0.947,0.857,0.909,0.98,0.959
+Random Forest,True,1.0,0.842,0.914,0.87,0.991,0.962

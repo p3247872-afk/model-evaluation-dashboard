@@ -1,0 +1,9 @@
+Test set: 126 samples, 19 malignant (positive class).
+Preferred model: Logistic Regression (highest F2, a recall-weighted score).
+
+- Logistic Regression: caught 18/19 malignant cases (recall 0.947), 5 false alarms (precision 0.783), F1 0.857, ROC-AUC 0.980.
+- Random Forest: caught 16/19 malignant cases (recall 0.842), 0 false alarms (precision 1.000), F1 0.914, ROC-AUC 0.991.
+
+Logistic Regression vs Random Forest: recall +0.105, precision -0.217, ROC-AUC -0.011.
+
+Why: in cancer screening a false negative (missed cancer) is costlier than a false positive (extra follow-up test), so recall is weighted above precision. With only 19 positives in the test set, differences of one or two cases are within noise; see the cross-validation table before trusting small gaps.

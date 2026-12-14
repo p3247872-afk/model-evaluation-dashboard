@@ -1,0 +1,17 @@
+test_deterministic (test_pipeline.DataTests.test_deterministic) ... ok
+test_imbalance_ratio_and_labels (test_pipeline.DataTests.test_imbalance_ratio_and_labels) ... ok
+test_invalid_fraction (test_pipeline.DataTests.test_invalid_fraction) ... ok
+test_js_matches_python_confusion_matrix (test_pipeline.EndToEndTests.test_js_matches_python_confusion_matrix)
+The slider's JS logic must agree with scikit-learn at threshold 0.5. ... ok
+test_metrics_table_shape (test_pipeline.EndToEndTests.test_metrics_table_shape) ... ok
+test_outputs_are_written (test_pipeline.EndToEndTests.test_outputs_are_written) ... ok
+test_preferred_model_is_one_of_results (test_pipeline.EndToEndTests.test_preferred_model_is_one_of_results) ... ok
+test_threshold_extremes (test_pipeline.EndToEndTests.test_threshold_extremes) ... ok
+test_two_models_with_sane_metrics (test_pipeline.EndToEndTests.test_two_models_with_sane_metrics) ... ok
+test_known_values (test_pipeline.MetricTests.test_known_values) ... ok
+test_no_predicted_positives_does_not_crash (test_pipeline.MetricTests.test_no_predicted_positives_does_not_crash) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.842s
+
+OK

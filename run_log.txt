@@ -1,0 +1,34 @@
+Dataset: 420 samples, 30 features, malignant=63 (15.0%), benign=357
+Train=294 (malignant 44) | Test=126 (malignant 19)
+
+Test-set metrics (threshold 0.5):
+                     Precision  Recall     F1     F2  ROC-AUC  PR-AUC
+Model                                                                
+Logistic Regression      0.783   0.947  0.857  0.909    0.980   0.959
+Random Forest            1.000   0.842  0.914  0.870    0.991   0.962
+
+5-fold stratified CV:
+                    Precision (mean ± std) Recall (mean ± std) F1 (mean ± std) ROC-AUC (mean ± std)
+Model                                                                                              
+Logistic Regression          0.858 ± 0.094       0.886 ± 0.114   0.860 ± 0.042        0.976 ± 0.021
+Random Forest                0.985 ± 0.031       0.821 ± 0.171   0.883 ± 0.113        0.980 ± 0.030
+
+Ablation (with vs without class weights):
+              Model  Class weights  Precision  Recall    F1    F2  ROC-AUC  PR-AUC
+Logistic Regression          False      1.000   0.895 0.944 0.914    0.994   0.979
+      Random Forest          False      1.000   0.842 0.914 0.870    0.998   0.988
+Logistic Regression           True      0.783   0.947 0.857 0.909    0.980   0.959
+      Random Forest           True      1.000   0.842 0.914 0.870    0.991   0.962
+
+Analysis:
+Test set: 126 samples, 19 malignant (positive class).
+Preferred model: Logistic Regression (highest F2, a recall-weighted score).
+
+- Logistic Regression: caught 18/19 malignant cases (recall 0.947), 5 false alarms (precision 0.783), F1 0.857, ROC-AUC 0.980.
+- Random Forest: caught 16/19 malignant cases (recall 0.842), 0 false alarms (precision 1.000), F1 0.914, ROC-AUC 0.991.
+
+Logistic Regression vs Random Forest: recall +0.105, precision -0.217, ROC-AUC -0.011.
+
+Why: in cancer screening a false negative (missed cancer) is costlier than a false positive (extra follow-up test), so recall is weighted above precision. With only 19 positives in the test set, differences of one or two cases are within noise; see the cross-validation table before trusting small gaps.
+
+Wrote dashboard.png, dashboard.html, metrics.csv, cv_metrics.csv, ablation.csv, analysis.txt, run_log.txt
